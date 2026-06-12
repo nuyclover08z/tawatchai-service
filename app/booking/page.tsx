@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { Suspense, useState, useEffect } from "react"
 import { useSearchParams } from "next/navigation"
 import Image from "next/image"
 import { CheckCircle2, ChevronRight, ChevronLeft, Calendar, MapPin, Car, User } from "lucide-react"
@@ -15,7 +15,7 @@ const STEPS = [
   { id: 4, name: "Confirmation", icon: CheckCircle2 },
 ]
 
-export default function BookingPage() {
+function BookingContent() {
   const searchParams = useSearchParams()
   const initialDestination = searchParams?.get("destination") || ""
   const initialVehicle = searchParams?.get("vehicle") || ""
@@ -324,5 +324,20 @@ export default function BookingPage() {
         </div>
       </div>
     </main>
+  )
+}
+
+export default function BookingPage() {
+  return (
+    <Suspense fallback={
+      <main className="min-h-[100svh] bg-muted pb-20">
+        <Navbar onLineClick={() => {}} />
+        <div className="pt-32 pb-12 sm:pt-40 mx-auto max-w-3xl px-4 flex justify-center items-center">
+          <p className="text-muted-foreground animate-pulse font-medium">Loading booking...</p>
+        </div>
+      </main>
+    }>
+      <BookingContent />
+    </Suspense>
   )
 }
